@@ -150,10 +150,10 @@ INSERT INTO users (id, name, email, password, role) VALUES
   (5, 'Ana Torres',   'ana@truck.cl',    '$2a$10$p71T96rMA137a7Zdek/7aOxq0g9v3VE/O1FfSkbkrDRF6KM1LCGTq', 'seller');
 
 INSERT INTO trucks (id, user_id, name, category_id, description, image, lat, lng, address, is_open, status, subscription, rating) VALUES
-  (1, 2, 'El Dulce Nomade',   1, 'Postres artesanales y helados de autor.',        '/assets/logo.png', -33.4372000, -70.6506000, 'Parque Forestal, Santiago', 1, 'approved', 'active',   4.8),
-  (2, 3, 'Sabor de Arabia',   2, 'Shawarma, falafel y kebabs autenticos.',         '/assets/logo.png', -33.4270000, -70.6100000, 'Providencia, Santiago',     1, 'approved', 'active',   4.6),
-  (3, 4, 'Pizza Sobre Ruedas',3, 'Pizzas napolitanas a la lena, masa madre.',      '/assets/logo.png', -33.4489000, -70.6693000, 'Plaza de Armas, Santiago',  0, 'approved', 'active',   4.7),
-  (4, 5, 'Green Wheels',      7, 'Comida vegana fresca y bowls saludables.',       '/assets/logo.png', -33.4180000, -70.6040000, 'Las Condes, Santiago',      1, 'pending',  'pending',  4.5);
+  (1, 2, 'El Dulce Nomade',   1, 'Postres artesanales y helados de autor.',        '/assets/logo.png', -29.4131000, -66.8558000, 'Plaza 25 de Mayo, La Rioja',        1, 'approved', 'active',   4.8),
+  (2, 3, 'Sabor de Arabia',   2, 'Shawarma, falafel y kebabs autenticos.',         '/assets/logo.png', -29.4105000, -66.8570000, 'Av. San Nicolas de Bari, La Rioja', 1, 'approved', 'active',   4.6),
+  (3, 4, 'Pizza Sobre Ruedas',3, 'Pizzas napolitanas a la lena, masa madre.',      '/assets/logo.png', -29.4238000, -66.8490000, 'Parque Yacampis, La Rioja',         0, 'approved', 'active',   4.7),
+  (4, 5, 'Green Wheels',      7, 'Comida vegana fresca y bowls saludables.',       '/assets/logo.png', -29.3980000, -66.8450000, 'Parque de la Ciudad, La Rioja',     1, 'pending',  'pending',  4.5);
 
 INSERT INTO dishes (truck_id, name, description, price, image, category_id, tags, popular) VALUES
   (1, 'Helado de Pistacho',   'Cremoso helado artesanal de pistacho siciliano.',       3500, '/assets/logo.png', 1, 'dulce,frio,sin gluten',        1),
@@ -169,9 +169,9 @@ INSERT INTO dishes (truck_id, name, description, price, image, category_id, tags
   (4, 'Burger Vegana',        'Hamburguesa de lentejas con mayo vegana.',              6500, '/assets/logo.png', 7, 'vegano,economico',             0);
 
 INSERT INTO location_history (truck_id, address, lat, lng) VALUES
-  (1, 'Barrio Lastarria, Santiago',  -33.4380000, -70.6420000),
-  (1, 'Parque Bustamante, Santiago', -33.4560000, -70.6340000),
-  (2, 'Bellavista, Santiago',        -33.4330000, -70.6350000);
+  (1, 'Barrio Vargas, La Rioja',     -29.4180000, -66.8620000),
+  (1, 'Plaza San Martin, La Rioja',  -29.4160000, -66.8600000),
+  (2, 'Av. Rivadavia, La Rioja',     -29.4090000, -66.8535000);
 
 INSERT INTO orders (id, truck_id, customer_name, pickup_time, total, status) VALUES
   (1, 1, 'Maria Gonzalez', '18:30', 7700, 'confirmado'),

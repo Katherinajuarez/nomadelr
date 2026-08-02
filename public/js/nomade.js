@@ -29,7 +29,7 @@ function initTrucksMap(elId, trucks, cluster) {
   var el = document.getElementById(elId);
   if (!el || typeof L === "undefined") return null;
 
-  var center = trucks.length ? [trucks[0].lat, trucks[0].lng] : [-33.4489, -70.6693];
+  var center = trucks.length ? [trucks[0].lat, trucks[0].lng] : [-29.4131, -66.8558];
   var map = L.map(elId, { scrollWheelZoom: false }).setView(center, 13);
 
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -115,13 +115,13 @@ function initRouteMap(elId, dest) {
         drawRoute(me);
       },
       function () {
-        // Fallback: punto central de Santiago
-        drawRoute([-33.44, -70.66]);
+        // Fallback: punto central de la ciudad de La Rioja, Argentina
+        drawRoute([-29.4131, -66.8558]);
       },
       { timeout: 5000 }
     );
   } else {
-    drawRoute([-33.44, -70.66]);
+    drawRoute([-29.4131, -66.8558]);
   }
 
   setTimeout(function () { map.invalidateSize(); }, 200);
@@ -135,8 +135,8 @@ function setupSellerMap() {
   var el = document.getElementById("seller-map");
   if (!el || typeof L === "undefined") return;
 
-  var lat = parseFloat(el.getAttribute("data-lat")) || -33.4489;
-  var lng = parseFloat(el.getAttribute("data-lng")) || -70.6693;
+  var lat = parseFloat(el.getAttribute("data-lat")) || -29.4131;
+  var lng = parseFloat(el.getAttribute("data-lng")) || -66.8558;
 
   var map = L.map("seller-map", { scrollWheelZoom: false }).setView([lat, lng], 14);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {

@@ -32,10 +32,10 @@ const store = {
     { id: 5, name: "Ana Torres", email: "ana@truck.cl", password: PW, role: "seller" },
   ],
   trucks: [
-    { id: 1, user_id: 2, name: "El Dulce Nomade", category_id: 1, description: "Postres artesanales y helados de autor.", image: "/assets/logo.png", lat: -33.4372, lng: -70.6506, address: "Parque Forestal, Santiago", is_open: 1, status: "approved", subscription: "active", rating: 4.8 },
-    { id: 2, user_id: 3, name: "Sabor de Arabia", category_id: 2, description: "Shawarma, falafel y kebabs autenticos.", image: "/assets/logo.png", lat: -33.427, lng: -70.61, address: "Providencia, Santiago", is_open: 1, status: "approved", subscription: "active", rating: 4.6 },
-    { id: 3, user_id: 4, name: "Pizza Sobre Ruedas", category_id: 3, description: "Pizzas napolitanas a la lena, masa madre.", image: "/assets/logo.png", lat: -33.4489, lng: -70.6693, address: "Plaza de Armas, Santiago", is_open: 0, status: "approved", subscription: "active", rating: 4.7 },
-    { id: 4, user_id: 5, name: "Green Wheels", category_id: 7, description: "Comida vegana fresca y bowls saludables.", image: "/assets/logo.png", lat: -33.418, lng: -70.604, address: "Las Condes, Santiago", is_open: 1, status: "pending", subscription: "pending", rating: 4.5 },
+    { id: 1, user_id: 2, name: "El Dulce Nomade", category_id: 1, description: "Postres artesanales y helados de autor.", image: "/assets/logo.png", lat: -29.4131, lng: -66.8558, address: "Plaza 25 de Mayo, La Rioja", is_open: 1, status: "approved", subscription: "active", rating: 4.8 },
+    { id: 2, user_id: 3, name: "Sabor de Arabia", category_id: 2, description: "Shawarma, falafel y kebabs autenticos.", image: "/assets/logo.png", lat: -29.4105, lng: -66.857, address: "Av. San Nicolas de Bari, La Rioja", is_open: 1, status: "approved", subscription: "active", rating: 4.6 },
+    { id: 3, user_id: 4, name: "Pizza Sobre Ruedas", category_id: 3, description: "Pizzas napolitanas a la lena, masa madre.", image: "/assets/logo.png", lat: -29.4238, lng: -66.849, address: "Parque Yacampis, La Rioja", is_open: 0, status: "approved", subscription: "active", rating: 4.7 },
+    { id: 4, user_id: 5, name: "Green Wheels", category_id: 7, description: "Comida vegana fresca y bowls saludables.", image: "/assets/logo.png", lat: -29.398, lng: -66.845, address: "Parque de la Ciudad, La Rioja", is_open: 1, status: "pending", subscription: "pending", rating: 4.5 },
   ],
   dishes: [
     { id: 1, truck_id: 1, name: "Helado de Pistacho", description: "Cremoso helado artesanal de pistacho siciliano.", price: 3500, image: "/assets/logo.png", category_id: 1, tags: "dulce,frio,sin gluten", popular: 1 },
@@ -51,9 +51,9 @@ const store = {
     { id: 11, truck_id: 4, name: "Burger Vegana", description: "Hamburguesa de lentejas con mayo vegana.", price: 6500, image: "/assets/logo.png", category_id: 7, tags: "vegano,economico", popular: 0 },
   ],
   location_history: [
-    { id: 1, truck_id: 1, address: "Barrio Lastarria, Santiago", lat: -33.438, lng: -70.642, created_at: new Date() },
-    { id: 2, truck_id: 1, address: "Parque Bustamante, Santiago", lat: -33.456, lng: -70.634, created_at: new Date() },
-    { id: 3, truck_id: 2, address: "Bellavista, Santiago", lat: -33.433, lng: -70.635, created_at: new Date() },
+    { id: 1, truck_id: 1, address: "Barrio Vargas, La Rioja", lat: -29.418, lng: -66.862, created_at: new Date() },
+    { id: 2, truck_id: 1, address: "Plaza San Martin, La Rioja", lat: -29.416, lng: -66.86, created_at: new Date() },
+    { id: 3, truck_id: 2, address: "Av. Rivadavia, La Rioja", lat: -29.409, lng: -66.8535, created_at: new Date() },
   ],
   orders: [
     { id: 1, truck_id: 1, customer_name: "Maria Gonzalez", pickup_time: "18:30", total: 7700, status: "confirmado", created_at: new Date() },
