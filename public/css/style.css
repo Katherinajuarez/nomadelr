@@ -955,3 +955,515 @@ table.data tr:last-child td {
 .stars {
   color: #f5a623;
 }
+
+/* ==========================================================================
+   VENDEDOR / AUTH / ADMIN  (componentes agregados)
+   ========================================================================== */
+
+/* Aliases de botones usados en formularios */
+.btn-primary {
+  background: var(--red);
+  color: var(--cream);
+}
+.btn-block {
+  width: 100%;
+}
+
+.brand-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.brand-stack span {
+  font-size: 17px;
+}
+
+/* ---------- Auth (login / registro) ---------- */
+.auth-body {
+  flex: 1;
+  padding: 24px 20px 40px;
+  display: flex;
+  flex-direction: column;
+}
+.auth-hero {
+  text-align: center;
+  margin-bottom: 22px;
+}
+.auth-hero img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  background: var(--cream-soft);
+  box-shadow: var(--shadow);
+}
+.auth-hero h1 {
+  font-size: 22px;
+  font-weight: 800;
+}
+.auth-hero p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.stack-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stack-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 12px;
+}
+.stack-form input,
+.stack-form select,
+.stack-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--cream-soft);
+  border-radius: 14px;
+  padding: 13px 15px;
+  font-size: 15px;
+  font-family: var(--font);
+  color: var(--ink);
+  outline: none;
+}
+.stack-form input:focus,
+.stack-form select:focus,
+.stack-form textarea:focus {
+  border-color: var(--red);
+}
+.stack-form .btn {
+  margin-top: 18px;
+}
+.stack-form .hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.stack-form .hint i {
+  color: var(--red);
+}
+
+.auth-alt {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.auth-alt a {
+  color: var(--red);
+  font-weight: 700;
+}
+.demo-note {
+  margin-top: 20px;
+  background: var(--cream-soft);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+}
+.demo-note strong {
+  color: var(--ink);
+}
+
+/* ---------- Estado abierto/cerrado ---------- */
+.status-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-top: 4px;
+  box-shadow: var(--shadow);
+}
+.status-card.is-open {
+  background: rgba(22, 163, 74, 0.12);
+  border: 1px solid rgba(22, 163, 74, 0.3);
+}
+.status-card.is-closed {
+  background: rgba(196, 12, 12, 0.09);
+  border: 1px solid rgba(196, 12, 12, 0.25);
+}
+.status-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.status-label {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.status-value {
+  font-size: 20px;
+  font-weight: 800;
+}
+.status-card.is-open .status-value {
+  color: var(--green);
+}
+.status-card.is-closed .status-value {
+  color: var(--red);
+}
+.status-text small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.switch {
+  width: 58px;
+  height: 32px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  flex: 0 0 auto;
+  transition: background 0.2s ease;
+}
+.switch.on {
+  background: var(--green);
+}
+.switch.off {
+  background: var(--muted);
+}
+.switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+.switch.on .switch-knob {
+  transform: translateX(26px);
+}
+
+/* ---------- Estadisticas ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+.stat-box {
+  background: var(--cream-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat-box i {
+  color: var(--red);
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.stat-box strong {
+  font-size: 20px;
+  font-weight: 800;
+}
+.stat-box span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Mapa del vendedor ---------- */
+.seller-map {
+  width: 100%;
+  height: 220px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  z-index: 0;
+}
+
+.history {
+  margin-top: 14px;
+  background: var(--cream-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.history summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+.history summary i {
+  color: var(--red);
+  margin-right: 6px;
+}
+.history ul {
+  list-style: none;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.history li {
+  font-size: 13px;
+  color: var(--muted);
+}
+.history li i {
+  color: var(--red);
+  margin-right: 6px;
+}
+
+/* ---------- Acciones de encabezado / mini botones ---------- */
+.head-actions {
+  display: flex;
+  gap: 8px;
+}
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--cream-soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+}
+.mini-btn.primary {
+  background: var(--red);
+  color: var(--cream);
+  border-color: var(--red);
+}
+
+/* ---------- Lista de platillos (vendedor) ---------- */
+.dish-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+.dish-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--cream-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.dish-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.dish-info strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+.muted-text {
+  font-size: 12.5px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+.dish-price {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--red);
+}
+.badge-pop {
+  color: #e8590c;
+  font-size: 12px;
+}
+.dish-actions {
+  display: flex;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.mini-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 14px;
+}
+.mini-icon.danger {
+  color: var(--red);
+}
+
+/* ---------- Escaneo OCR ---------- */
+.scan-drop {
+  border: 2px dashed var(--red);
+  border-radius: var(--radius);
+  padding: 30px 18px;
+  text-align: center;
+  background: var(--cream-soft);
+  margin-top: 6px;
+}
+.scan-drop i {
+  font-size: 40px;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+.scan-drop p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.scan-preview {
+  margin-top: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.scan-result {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.scan-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--cream-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.scan-item .name {
+  font-weight: 700;
+  font-size: 14px;
+}
+.scan-item .price {
+  font-weight: 800;
+  color: var(--red);
+}
+.scan-spinner {
+  text-align: center;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.scan-spinner i {
+  font-size: 28px;
+  color: var(--red);
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* ---------- Input con icono (auth / formularios) ---------- */
+.input-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--cream-soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0 14px;
+}
+.input-icon:focus-within {
+  border-color: var(--red);
+}
+.input-icon i {
+  color: var(--red);
+  font-size: 15px;
+  flex: 0 0 auto;
+}
+.input-icon input {
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 13px 0;
+  width: 100%;
+  font-size: 15px;
+  font-family: var(--font);
+  color: var(--ink);
+}
+
+/* Ajuste: dentro de input-icon el input no repite el borde */
+.stack-form .input-icon input {
+  border: none;
+  border-radius: 0;
+  padding: 13px 0;
+}
+
+/* ---------- Auth: back + brand (alias) ---------- */
+.auth-shell {
+  min-height: 100vh;
+}
+.auth-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--cream-soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+.auth-brand {
+  text-align: center;
+  margin-bottom: 22px;
+}
+.auth-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  background: var(--cream-soft);
+  box-shadow: var(--shadow);
+}
+.auth-brand h1 {
+  font-size: 23px;
+  font-weight: 800;
+}
+.auth-tag {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* ---------- Escaneo (hero) ---------- */
+.scan-hero {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.scan-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: rgba(196, 12, 12, 0.1);
+  color: var(--red);
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px auto 14px;
+}
+.scan-hero h2 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}

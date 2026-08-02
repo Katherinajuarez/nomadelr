@@ -1,0 +1,34 @@
+<div class="mobile-shell auth-shell">
+  <main class="app-body auth-body">
+    <a href="/inicio" class="auth-back" aria-label="Volver"><i class="fa-solid fa-arrow-left"></i></a>
+
+    <div class="auth-brand">
+      <img src="/assets/logo.png" alt="Nomade" class="auth-logo" />
+      <h1>Panel Administrador</h1>
+      <p class="auth-tag">Gestion de la plataforma Nomade</p>
+    </div>
+
+    <%- include('../partials/flash') %>
+
+    <form action="/admin/login" method="POST" class="stack-form">
+      <label>Correo electronico</label>
+      <div class="input-icon">
+        <i class="fa-solid fa-user-shield"></i>
+        <input type="email" name="email" placeholder="admin@nomade.cl" required />
+      </div>
+
+      <label>Contrasena</label>
+      <div class="input-icon">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" name="password" placeholder="Tu contrasena" required />
+      </div>
+
+      <button type="submit" class="btn btn-dark btn-block">Ingresar al panel</button>
+    </form>
+
+    <div class="demo-note">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>Demo: <strong>admin@nomade.cl</strong> / <strong>123456</strong></span>
+    </div>
+  </main>
+</div>

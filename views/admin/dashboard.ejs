@@ -1,0 +1,184 @@
+<div class="admin-body">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="adminSidebar">
+    <div class="brand">
+      <img src="/assets/logo.png" alt="Nomade" />
+      <span>Nomade</span>
+    </div>
+    <nav>
+      <a href="/admin/panel?section=resumen" class="<%= section === 'resumen' ? 'active' : '' %>"><i class="fa-solid fa-gauge-high"></i> Resumen</a>
+      <a href="/admin/panel?section=validacion" class="<%= section === 'validacion' ? 'active' : '' %>"><i class="fa-solid fa-clipboard-check"></i> Validacion <% if (metrics.pending) { %><span class="badge badge-pending"><%= metrics.pending %></span><% } %></a>
+      <a href="/admin/panel?section=cuentas" class="<%= section === 'cuentas' ? 'active' : '' %>"><i class="fa-solid fa-users-gear"></i> Cuentas y suscripciones</a>
+      <a href="/admin/panel?section=moderacion" class="<%= section === 'moderacion' ? 'active' : '' %>"><i class="fa-solid fa-flag"></i> Moderacion <% if (metrics.openReports) { %><span class="badge badge-closed"><%= metrics.openReports %></span><% } %></a>
+      <a href="/inicio"><i class="fa-solid fa-store"></i> Ver app publica</a>
+      <a href="/admin/salir" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesion</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <button class="admin-menu-btn" id="adminMenuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <h1>
+        <% if (section === 'validacion') { %>Validacion de food trucks
+        <% } else if (section === 'cuentas') { %>Cuentas y suscripciones
+        <% } else if (section === 'moderacion') { %>Moderacion de contenido
+        <% } else { %>Resumen general<% } %>
+      </h1>
+      <span class="who">Hola, <strong><%= admin.name %></strong></span>
+    </div>
+
+    <%- include('../partials/flash') %>
+
+    <!-- ================= RESUMEN ================= -->
+    <% if (section === 'resumen') { %>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="s-top"><div class="s-icon"><i class="fa-solid fa-truck"></i></div></div>
+          <div class="s-num"><%= metrics.total %></div>
+          <div class="s-label">Food trucks totales</div>
+        </div>
+        <div class="stat">
+          <div class="s-top"><div class="s-icon"><i class="fa-solid fa-circle-check"></i></div></div>
+          <div class="s-num"><%= metrics.approved %></div>
+          <div class="s-label">Aprobados y activos</div>
+        </div>
+        <div class="stat">
+          <div class="s-top"><div class="s-icon"><i class="fa-solid fa-hourglass-half"></i></div></div>
+          <div class="s-num"><%= metrics.pending %></div>
+          <div class="s-label">Pendientes de validar</div>
+        </div>
+        <div class="stat">
+          <div class="s-top"><div class="s-icon"><i class="fa-solid fa-crown"></i></div></div>
+          <div class="s-num"><%= metrics.activeSubs %></div>
+          <div class="s-label">Suscripciones activas</div>
+        </div>
+        <div class="stat">
+          <div class="s-top"><div class="s-icon"><i class="fa-solid fa-flag"></i></div></div>
+          <div class="s-num"><%= metrics.openReports %></div>
+          <div class="s-label">Reportes abiertos</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Todos los food trucks</h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Food truck</th><th>Categoria</th><th>Estado</th><th>Suscripcion</th><th>Rating</th></tr></thead>
+            <tbody>
+              <% trucks.forEach(function(t){ %>
+                <tr>
+                  <td><div class="cell-truck"><img src="<%= t.image %>" alt=""><%= t.name %></div></td>
+                  <td><%= t.category_name %></td>
+                  <td><%- statusBadge(t.status) %></td>
+                  <td><%- subBadge(t.subscription) %></td>
+                  <td><span class="stars"><i class="fa-solid fa-star"></i></span> <%= t.rating %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    <% } %>
+
+    <!-- ================= VALIDACION ================= -->
+    <% if (section === 'validacion') { %>
+      <div class="panel">
+        <h2>Solicitudes pendientes de aprobacion</h2>
+        <% if (!pending.length) { %>
+          <div class="empty"><i class="fa-solid fa-clipboard-check"></i> No hay food trucks pendientes de validar.</div>
+        <% } else { %>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Food truck</th><th>Categoria</th><th>Descripcion</th><th>Acciones</th></tr></thead>
+              <tbody>
+                <% pending.forEach(function(t){ %>
+                  <tr>
+                    <td><div class="cell-truck"><img src="<%= t.image %>" alt=""><%= t.name %></div></td>
+                    <td><%= t.category_name %></td>
+                    <td><%= t.description %></td>
+                    <td>
+                      <div class="inline-actions">
+                        <form action="/admin/truck/<%= t.id %>/aprobar" method="POST"><button class="btn btn-green btn-sm"><i class="fa-solid fa-check"></i> Aprobar</button></form>
+                        <form action="/admin/truck/<%= t.id %>/rechazar" method="POST"><button class="btn btn-outline btn-sm"><i class="fa-solid fa-xmark"></i> Rechazar</button></form>
+                      </div>
+                    </td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+
+    <!-- ================= CUENTAS ================= -->
+    <% if (section === 'cuentas') { %>
+      <div class="panel">
+        <h2>Gestion de cuentas y suscripciones</h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Food truck</th><th>Estado</th><th>Suscripcion</th><th>Acciones</th></tr></thead>
+            <tbody>
+              <% trucks.forEach(function(t){ %>
+                <tr>
+                  <td><div class="cell-truck"><img src="<%= t.image %>" alt=""><%= t.name %></div></td>
+                  <td><%- statusBadge(t.status) %></td>
+                  <td><%- subBadge(t.subscription) %></td>
+                  <td>
+                    <div class="inline-actions">
+                      <form action="/admin/truck/<%= t.id %>/suscripcion" method="POST">
+                        <button class="btn btn-sm <%= t.subscription === 'active' ? 'btn-outline' : 'btn-green' %>">
+                          <i class="fa-solid fa-crown"></i> <%= t.subscription === 'active' ? 'Desactivar sub' : 'Activar sub' %>
+                        </button>
+                      </form>
+                      <% if (t.status === 'suspended') { %>
+                        <form action="/admin/truck/<%= t.id %>/reactivar" method="POST"><button class="btn btn-green btn-sm"><i class="fa-solid fa-rotate-left"></i> Reactivar</button></form>
+                      <% } else { %>
+                        <form action="/admin/truck/<%= t.id %>/suspender" method="POST"><button class="btn btn-red btn-sm"><i class="fa-solid fa-ban"></i> Suspender</button></form>
+                      <% } %>
+                    </div>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    <% } %>
+
+    <!-- ================= MODERACION ================= -->
+    <% if (section === 'moderacion') { %>
+      <div class="panel">
+        <h2>Contenido reportado</h2>
+        <% if (!reports.length) { %>
+          <div class="empty"><i class="fa-solid fa-flag"></i> No hay reportes de contenido.</div>
+        <% } else { %>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Food truck</th><th>Motivo</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody>
+                <% reports.forEach(function(r){ %>
+                  <tr>
+                    <td><%= r.truck_name %></td>
+                    <td><%= r.reason %></td>
+                    <td><% if (r.resolved) { %><span class="badge badge-active">Resuelto</span><% } else { %><span class="badge badge-pending">Abierto</span><% } %></td>
+                    <td>
+                      <% if (!r.resolved) { %>
+                        <div class="inline-actions">
+                          <form action="/admin/reporte/<%= r.id %>/resolver" method="POST"><button class="btn btn-green btn-sm"><i class="fa-solid fa-check"></i> Marcar resuelto</button></form>
+                          <form action="/admin/reporte/<%= r.id %>/suspender/<%= r.truck_id %>" method="POST"><button class="btn btn-red btn-sm"><i class="fa-solid fa-ban"></i> Suspender truck</button></form>
+                        </div>
+                      <% } else { %>
+                        <span class="muted-text">Sin acciones</span>
+                      <% } %>
+                    </td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+  </main>
+</div>

@@ -206,47 +206,10 @@ function setupAdminSidebar() {
   if (overlay) overlay.addEventListener("click", toggle);
 }
 
-/* ---------- Simulacion OCR de menu (vendedor) ---------- */
-function setupOcrScan() {
-  var fileInput = document.getElementById("ocrFile");
-  var status = document.getElementById("ocrStatus");
-  var result = document.getElementById("ocrResult");
-  var hidden = document.getElementById("ocrData");
-  if (!fileInput) return;
-
-  // Platos simulados que "detecta" el OCR
-  var detected = [
-    { name: "Completo Italiano", description: "Vienesa, tomate, palta y mayo", price: 3200, category_id: 4, tags: "clasico" },
-    { name: "Papas Fritas XL", description: "Porcion grande de papas crocantes", price: 2900, category_id: 4, tags: "economico" },
-    { name: "Bebida en lata", description: "Linea de bebidas 350cc", price: 1500, category_id: 4, tags: "" },
-  ];
-
-  fileInput.addEventListener("change", function () {
-    if (!fileInput.files.length) return;
-    status.textContent = "Escaneando imagen del menu...";
-    status.style.color = "#b48200";
-    result.innerHTML = "";
-    setTimeout(function () {
-      status.textContent = "Se detectaron " + detected.length + " platos. Revisa y confirma.";
-      status.style.color = "#16A34A";
-      detected.forEach(function (d) {
-        var div = document.createElement("div");
-        div.className = "row-item";
-        div.innerHTML =
-          '<div class="ri-info"><strong>' + d.name + "</strong><p>" + d.description +
-          " &middot; $" + d.price + '</p></div><span class="tag">OCR</span>';
-        result.appendChild(div);
-      });
-      if (hidden) hidden.value = JSON.stringify(detected);
-    }, 1400);
-  });
-}
-
 document.addEventListener("DOMContentLoaded", function () {
   setupCategoryFilter();
   setupTruckSearch();
   setupAdminSidebar();
-  setupOcrScan();
   setupSellerMap();
 
   // Auto-init de mapas segun data embebida

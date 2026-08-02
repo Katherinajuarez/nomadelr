@@ -54,6 +54,24 @@ app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
   res.locals.currentPath = req.path;
+
+  // Helpers de badges para las vistas del admin
+  res.locals.statusBadge = (s) => {
+    const map = {
+      approved: '<span class="badge badge-active">Aprobado</span>',
+      pending: '<span class="badge badge-pending">Pendiente</span>',
+      suspended: '<span class="badge badge-closed">Suspendido</span>',
+      rejected: '<span class="badge badge-inactive">Rechazado</span>',
+    };
+    return map[s] || `<span class="badge badge-inactive">${s}</span>`;
+  };
+  res.locals.subBadge = (s) =>
+    s === "active"
+      ? '<span class="badge badge-active">Activa</span>'
+      : s === "pending"
+      ? '<span class="badge badge-pending">Pendiente</span>'
+      : '<span class="badge badge-inactive">Inactiva</span>';
+
   next();
 });
 
