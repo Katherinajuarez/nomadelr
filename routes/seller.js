@@ -5,6 +5,14 @@ const express = require("express");
 const router = express.Router();
 const c = require("../controllers/sellerController");
 
+// Raiz: redirige al panel si hay sesion, o al login si no
+router.get("/", (req, res) => {
+  if (req.session.user && req.session.user.role === "seller") {
+    return res.redirect("/vendedor/panel");
+  }
+  return res.redirect("/vendedor/login");
+});
+
 // Auth publica
 router.get("/login", c.loginForm);
 router.post("/login", c.login);

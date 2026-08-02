@@ -5,6 +5,14 @@ const express = require("express");
 const router = express.Router();
 const c = require("../controllers/adminController");
 
+// Raiz: redirige al panel si hay sesion, o al login si no
+router.get("/", (req, res) => {
+  if (req.session.user && req.session.user.role === "admin") {
+    return res.redirect("/admin/panel");
+  }
+  return res.redirect("/admin/login");
+});
+
 // Auth
 router.get("/login", c.loginForm);
 router.post("/login", c.login);

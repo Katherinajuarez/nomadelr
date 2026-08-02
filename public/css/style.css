@@ -1467,3 +1467,24 @@ table.data tr:last-child td {
   font-weight: 800;
   margin-bottom: 6px;
 }
+
+/* ---------- Acceso administrador (link discreto en login) ---------- */
+.admin-access {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.admin-access i {
+  color: var(--red);
+}
+.admin-access:active {
+  background: var(--cream-soft);
+}
