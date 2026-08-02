@@ -1,0 +1,74 @@
+<div class="mobile-shell">
+  <header class="app-header">
+    <div class="row">
+      <a href="/inicio" class="header-icon-btn" aria-label="Volver">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <div class="brand" style="font-size:17px;"><%= truck.name %></div>
+      <a href="/ruta/<%= truck.id %>" class="header-icon-btn" aria-label="Ver ruta">
+        <i class="fa-solid fa-route"></i>
+      </a>
+    </div>
+    <div class="header-sub" style="margin-top:14px;">
+      <i class="fa-solid <%= truck.category_icon %>"></i> <%= truck.category_name %>
+      &nbsp;&middot;&nbsp; <i class="fa-solid fa-location-dot"></i> <%= truck.distance %> km
+      &nbsp;&middot;&nbsp; <span class="stars"><i class="fa-solid fa-star"></i> <%= truck.rating %></span>
+    </div>
+    <div class="header-sub">
+      <% if (Number(truck.is_open) === 1) { %>
+        <span class="badge badge-open" style="margin-top:8px;"><i class="fa-solid fa-circle"></i> Abierto ahora</span>
+      <% } else { %>
+        <span class="badge badge-closed" style="margin-top:8px;"><i class="fa-solid fa-circle"></i> Cerrado</span>
+      <% } %>
+    </div>
+  </header>
+
+  <main class="app-body">
+    <%- include('../partials/flash') %>
+
+    <p style="color:var(--muted);font-size:14px;margin-bottom:6px;"><%= truck.description %></p>
+    <p style="font-size:13px;margin-bottom:8px;"><i class="fa-solid fa-location-dot" style="color:var(--red);"></i> <%= truck.address %></p>
+
+    <a href="/ruta/<%= truck.id %>" class="btn btn-outline" style="margin-bottom:8px;">
+      <i class="fa-solid fa-route"></i> Ver ubicacion y ruta
+    </a>
+
+    <div class="section-head">
+      <h2>Menu</h2>
+    </div>
+
+    <div class="truck-list">
+      <% if (!dishes.length) { %>
+        <div class="empty"><i class="fa-solid fa-utensils"></i>Este truck aun no publica su menu.</div>
+      <% } %>
+      <% dishes.forEach(function(d){ %>
+        <div class="dish">
+          <img src="<%= d.image %>" alt="<%= d.name %>" />
+          <div class="d-info">
+            <h4><%= d.name %></h4>
+            <p><%= d.description %></p>
+            <% (d.tags || "").split(",").filter(Boolean).forEach(function(tag){ %>
+              <span class="tag"><%= tag.trim() %></span>
+            <% }); %>
+            <div class="price">$<%= d.price %></div>
+          </div>
+          <form action="/carrito/agregar" method="POST">
+            <input type="hidden" name="dish_id" value="<%= d.id %>" />
+            <button type="submit" class="icon-btn edit" aria-label="Agregar <%= d.name %>" style="width:42px;height:42px;background:var(--green);color:#fff;">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </form>
+        </div>
+      <% }); %>
+    </div>
+  </main>
+
+  <% if (cart && cart.length) { %>
+    <a href="/carrito" class="cart-fab">
+      <span><i class="fa-solid fa-bag-shopping"></i> <%= cart.length %> item(s) en tu pedido</span>
+      <span>Ver pedido <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+  <% } %>
+
+  <%- include('../partials/buyer-nav') %>
+</div>

@@ -1,0 +1,52 @@
+<div class="mobile-shell">
+  <header class="app-header">
+    <div class="row">
+      <div class="brand">
+        <img src="/assets/logo.png" alt="Logo Nomade" />
+        <span>Mapa</span>
+      </div>
+      <a href="/inicio" class="header-icon-btn" aria-label="Volver">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+    </div>
+    <div class="header-sub" style="margin-top:12px;">
+      <i class="fa-solid fa-object-group"></i> Marcadores agrupados por zona &middot; toca un cluster para acercar
+    </div>
+  </header>
+
+  <main class="app-body map-full">
+    <%- include('../partials/flash') %>
+
+    <!-- Datos para inicializar el mapa (clustering activo) -->
+    <div
+      id="mapData"
+      data-cluster="true"
+      data-trucks='<%- JSON.stringify(trucks.map(function(t){ return { id:t.id, name:t.name, lat:Number(t.lat), lng:Number(t.lng), address:t.address, category_name:t.category_name, is_open:t.is_open }; })) %>'
+    ></div>
+    <div id="map" role="application" aria-label="Mapa de food trucks"></div>
+
+    <div class="section-head">
+      <h2>Trucks en el mapa</h2>
+    </div>
+    <div class="truck-list">
+      <% trucks.forEach(function(t){ %>
+        <div class="truck-card">
+          <img class="thumb" src="<%= t.image %>" alt="<%= t.name %>" />
+          <div class="info">
+            <h3><%= t.name %></h3>
+            <div class="truck-meta">
+              <span><i class="fa-solid fa-location-dot"></i><%= t.address %></span>
+              <span><%= t.distance %> km</span>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <a href="/truck/<%= t.id %>" class="btn btn-red btn-sm">Ver menu</a>
+              <a href="/ruta/<%= t.id %>" class="btn btn-outline btn-sm"><i class="fa-solid fa-route"></i> Ruta</a>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </main>
+
+  <%- include('../partials/buyer-nav') %>
+</div>

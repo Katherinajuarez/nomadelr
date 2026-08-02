@@ -1,0 +1,91 @@
+<div class="mobile-shell">
+  <header class="app-header">
+    <div class="row">
+      <a href="/inicio" class="header-icon-btn" aria-label="Volver">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <div class="brand" style="font-size:18px;">
+        <i class="fa-solid fa-bag-shopping"></i> Mi Pedido
+      </div>
+      <span class="header-icon-btn" aria-hidden="true"><i class="fa-solid fa-clock"></i></span>
+    </div>
+    <div class="header-sub" style="margin-top:12px;">Encargar y retirar (Take Away)</div>
+  </header>
+
+  <main class="app-body">
+    <%- include('../partials/flash') %>
+
+    <% if (!cart.length) { %>
+      <div class="empty" style="margin-top:30px;">
+        <i class="fa-solid fa-bag-shopping"></i>
+        Tu pedido esta vacio. Explora el menu de un food truck y agrega platos.
+      </div>
+      <a href="/inicio" class="btn btn-red" style="margin-top:16px;">Explorar food trucks</a>
+    <% } else { %>
+      <div class="row-item" style="background:var(--cream);">
+        <img src="<%= truck.image %>" alt="<%= truck.name %>" />
+        <div class="ri-info">
+          <strong><%= truck.name %></strong>
+          <p><i class="fa-solid fa-location-dot" style="color:var(--red);"></i> <%= truck.address %></p>
+        </div>
+      </div>
+
+      <div class="truck-list" style="margin-top:14px;">
+        <% cart.forEach(function(i){ %>
+          <div class="dish">
+            <img src="<%= i.image %>" alt="<%= i.name %>" />
+            <div class="d-info">
+              <h4><%= i.name %></h4>
+              <div class="price">$<%= i.price %></div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+                <form action="/carrito/actualizar" method="POST">
+                  <input type="hidden" name="dish_id" value="<%= i.dish_id %>" />
+                  <input type="hidden" name="action" value="dec" />
+                  <button class="icon-btn del" aria-label="Quitar uno"><i class="fa-solid fa-minus"></i></button>
+                </form>
+                <strong><%= i.qty %></strong>
+                <form action="/carrito/actualizar" method="POST">
+                  <input type="hidden" name="dish_id" value="<%= i.dish_id %>" />
+                  <input type="hidden" name="action" value="inc" />
+                  <button class="icon-btn edit" aria-label="Agregar uno"><i class="fa-solid fa-plus"></i></button>
+                </form>
+              </div>
+            </div>
+            <form action="/carrito/actualizar" method="POST">
+              <input type="hidden" name="dish_id" value="<%= i.dish_id %>" />
+              <input type="hidden" name="action" value="remove" />
+              <button class="icon-btn del" aria-label="Eliminar <%= i.name %>"><i class="fa-solid fa-trash"></i></button>
+            </form>
+          </div>
+        <% }); %>
+      </div>
+
+      <div class="form-card" style="margin-top:18px;">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:16px;">
+          <span>Total</span>
+          <span class="price">$<%= total %></span>
+        </div>
+
+        <form action="/carrito/checkout" method="POST">
+          <div class="field">
+            <label for="customer_name">Tu nombre</label>
+            <input type="text" id="customer_name" name="customer_name" placeholder="Ej: Maria Gonzalez" required />
+          </div>
+          <div class="field">
+            <label for="pickup_time">Hora de retiro</label>
+            <input type="time" id="pickup_time" name="pickup_time" required />
+          </div>
+          <button type="submit" class="btn btn-green">
+            <i class="fa-solid fa-clock"></i> Generar pedido preliminar
+          </button>
+        </form>
+        <p class="helper-note">
+          <i class="fa-solid fa-circle-info"></i>
+          Este es un pedido preliminar de encargo. Confirma con el food truck al momento de retirar.
+        </p>
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('../partials/buyer-nav') %>
+</div>

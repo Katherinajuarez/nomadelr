@@ -1,0 +1,69 @@
+<div class="mobile-shell">
+  <header class="app-header">
+    <div class="row">
+      <a href="/inicio" class="header-icon-btn" aria-label="Volver">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <div class="brand" style="font-size:18px;">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Antojos
+      </div>
+      <span class="header-icon-btn" aria-hidden="true"><i class="fa-solid fa-utensils"></i></span>
+    </div>
+    <div class="header-greet" style="font-size:19px;">Buscador inteligente</div>
+    <div class="header-sub">Escribe lo que se te antoja y te sugerimos platos y trucks</div>
+
+    <form action="/antojos" method="GET" class="search-bar">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" name="q" value="<%= q %>" placeholder="Ej: sin gluten, picante, economico..." aria-label="Buscar antojo" />
+    </form>
+  </header>
+
+  <main class="app-body">
+    <%- include('../partials/flash') %>
+
+    <div class="section-head"><h2>Sugerencias rapidas</h2></div>
+    <div class="chip-row">
+      <% suggestions.forEach(function(s){ %>
+        <a href="/antojos?q=<%= encodeURIComponent(s) %>" class="chip <%= q === s ? 'active' : '' %>">
+          <i class="fa-solid fa-tag"></i> <%= s %>
+        </a>
+      <% }); %>
+    </div>
+
+    <% if (q) { %>
+      <div class="section-head">
+        <h2>Resultados para "<%= q %>"</h2>
+        <span style="color:var(--muted);font-size:13px;"><%= results.length %> encontrados</span>
+      </div>
+
+      <div class="truck-list">
+        <% if (!results.length) { %>
+          <div class="empty">
+            <i class="fa-solid fa-face-frown"></i>
+            No encontramos platos para ese antojo. Prueba con otra palabra.
+          </div>
+        <% } %>
+        <% results.forEach(function(d){ %>
+          <a href="/truck/<%= d.truck_id %>" class="dish">
+            <img src="<%= d.image %>" alt="<%= d.name %>" />
+            <div class="d-info">
+              <h4><%= d.name %></h4>
+              <p><i class="fa-solid fa-truck" style="color:var(--red);"></i> <%= d.truck_name %></p>
+              <% (d.tags || "").split(",").filter(Boolean).forEach(function(tag){ %>
+                <span class="tag"><%= tag.trim() %></span>
+              <% }); %>
+              <div class="price">$<%= d.price %></div>
+            </div>
+          </a>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty" style="margin-top:24px;">
+        <i class="fa-solid fa-lightbulb"></i>
+        Escribe un antojo o toca una sugerencia para empezar.
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('../partials/buyer-nav') %>
+</div>

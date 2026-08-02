@@ -1,0 +1,55 @@
+<div class="mobile-shell">
+  <header class="app-header">
+    <div class="row">
+      <a href="/inicio" class="header-icon-btn" aria-label="Inicio">
+        <i class="fa-solid fa-house"></i>
+      </a>
+      <div class="brand" style="font-size:18px;">Pedido</div>
+      <span class="header-icon-btn" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+    </div>
+  </header>
+
+  <main class="app-body">
+    <div style="text-align:center;padding:24px 0 8px;">
+      <div style="width:78px;height:78px;border-radius:50%;background:rgba(22,163,74,.14);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+        <i class="fa-solid fa-circle-check" style="font-size:40px;color:var(--green);"></i>
+      </div>
+      <h1 style="font-size:22px;">Pedido preliminar creado</h1>
+      <p style="color:var(--muted);font-size:14px;margin-top:6px;">Codigo #<%= order.id %></p>
+    </div>
+
+    <div class="form-card">
+      <div class="row-item" style="background:var(--cream);">
+        <img src="<%= truck.image %>" alt="<%= truck.name %>" />
+        <div class="ri-info">
+          <strong><%= truck.name %></strong>
+          <p><i class="fa-solid fa-location-dot" style="color:var(--red);"></i> <%= truck.address %></p>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;font-size:14px;">
+        <p style="margin-bottom:6px;"><i class="fa-solid fa-user" style="color:var(--red);width:20px;"></i> <%= order.customer_name %></p>
+        <p style="margin-bottom:6px;"><i class="fa-solid fa-clock" style="color:var(--red);width:20px;"></i> Retiro a las <%= order.pickup_time %></p>
+        <p><span class="badge badge-pending"><i class="fa-solid fa-hourglass-half"></i> <%= order.status %></span></p>
+      </div>
+
+      <div class="section-head"><h2 style="font-size:15px;">Detalle</h2></div>
+      <% order.items.forEach(function(it){ %>
+        <div style="display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line);">
+          <span><%= it.qty %>x <%= it.dish_name %></span>
+          <span class="price">$<%= it.price * it.qty %></span>
+        </div>
+      <% }); %>
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-top:14px;">
+        <span>Total</span>
+        <span class="price">$<%= order.total %></span>
+      </div>
+    </div>
+
+    <a href="/inicio" class="btn btn-red" style="margin-top:18px;">
+      <i class="fa-solid fa-house"></i> Volver al inicio
+    </a>
+  </main>
+
+  <%- include('../partials/buyer-nav') %>
+</div>

@@ -1,0 +1,103 @@
+<div class="mobile-shell">
+  <header class="app-header">
+    <div class="row">
+      <div class="brand">
+        <img src="/assets/logo.png" alt="Logo Nomade" />
+        <span>Nomade</span>
+      </div>
+      <a href="/vendedor" class="header-icon-btn" aria-label="Acceso vendedor">
+        <i class="fa-solid fa-truck"></i>
+      </a>
+    </div>
+    <div class="header-greet">Hola, buen provecho</div>
+    <div class="header-sub"><i class="fa-solid fa-location-dot"></i> Cerca de ti &middot; Santiago</div>
+    <div class="search-bar">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="truckSearch" placeholder="Buscar food trucks..." aria-label="Buscar food trucks" />
+    </div>
+  </header>
+
+  <main class="app-body">
+    <%- include('../partials/flash') %>
+
+    <!-- Accesos rapidos -->
+    <div class="quick-access">
+      <a href="#categorias" class="quick-card">
+        <i class="fa-solid fa-layer-group"></i>
+        Categorias
+      </a>
+      <a href="/mapa" class="quick-card">
+        <i class="fa-solid fa-map-location-dot"></i>
+        Ubicaciones
+      </a>
+      <a href="#populares" class="quick-card">
+        <i class="fa-solid fa-fire"></i>
+        Populares
+      </a>
+    </div>
+
+    <!-- Categorias (filtro en tiempo real) -->
+    <div class="section-head" id="categorias">
+      <h2>Categorias</h2>
+    </div>
+    <div class="chip-row">
+      <button class="chip active" data-cat-chip="all">
+        <i class="fa-solid fa-utensils"></i> Todos
+      </button>
+      <% categories.forEach(function(cat){ %>
+        <button class="chip" data-cat-chip="<%= cat.id %>">
+          <i class="fa-solid <%= cat.icon %>"></i> <%= cat.name %>
+        </button>
+      <% }); %>
+    </div>
+
+    <!-- Food trucks cercanos -->
+    <div class="section-head">
+      <h2>Food Trucks cercanos</h2>
+      <a href="/mapa">Ver mapa</a>
+    </div>
+    <div class="truck-list">
+      <% if (!trucks.length) { %>
+        <div class="empty"><i class="fa-solid fa-truck"></i>No hay food trucks disponibles aun.</div>
+      <% } %>
+      <% trucks.forEach(function(t){ %>
+        <a href="/truck/<%= t.id %>" class="truck-card" data-truck-cat="<%= t.category_id %>" data-truck-name="<%= t.name %>">
+          <img class="thumb" src="<%= t.image %>" alt="<%= t.name %>" />
+          <div class="info">
+            <h3><%= t.name %></h3>
+            <span class="tag"><i class="fa-solid <%= t.category_icon %>"></i> <%= t.category_name %></span>
+            <div class="truck-meta">
+              <span><i class="fa-solid fa-location-dot"></i><%= t.distance %> km</span>
+              <span class="stars"><i class="fa-solid fa-star"></i> <%= t.rating %></span>
+              <% if (Number(t.is_open) === 1) { %>
+                <span class="badge badge-open"><i class="fa-solid fa-circle"></i> Abierto</span>
+              <% } else { %>
+                <span class="badge badge-closed"><i class="fa-solid fa-circle"></i> Cerrado</span>
+              <% } %>
+            </div>
+          </div>
+        </a>
+      <% }); %>
+    </div>
+
+    <!-- Populares -->
+    <div class="section-head" id="populares">
+      <h2>Populares</h2>
+      <a href="/antojos">Explorar</a>
+    </div>
+    <div class="pop-row">
+      <% popular.forEach(function(d){ %>
+        <a href="/truck/<%= d.truck_id %>" class="pop-card">
+          <img src="<%= d.image %>" alt="<%= d.name %>" />
+          <div class="pc-body">
+            <h4><%= d.name %></h4>
+            <small style="color:var(--muted);"><%= d.truck_name %></small>
+            <div class="price">$<%= d.price %></div>
+          </div>
+        </a>
+      <% }); %>
+    </div>
+  </main>
+
+  <%- include('../partials/buyer-nav') %>
+</div>

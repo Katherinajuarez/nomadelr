@@ -1,0 +1,6 @@
+<% if (success && success.length) { %>
+  <div class="flash flash-success"><i class="fa-solid fa-circle-check"></i> <%= success[0] %></div>
+<% } %>
+<% if (error && error.length) { %>
+  <div class="flash flash-error"><i class="fa-solid fa-circle-exclamation"></i> <%= error[0] %></div>
+<% } %>

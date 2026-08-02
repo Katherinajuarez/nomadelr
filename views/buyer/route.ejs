@@ -1,0 +1,37 @@
+<div class="mobile-shell">
+  <header class="app-header">
+    <div class="row">
+      <a href="/truck/<%= truck.id %>" class="header-icon-btn" aria-label="Volver">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <div class="brand" style="font-size:17px;">Ruta</div>
+      <span class="header-icon-btn" aria-hidden="true"><i class="fa-solid fa-route"></i></span>
+    </div>
+    <div class="header-sub" style="margin-top:12px;">
+      <i class="fa-solid fa-location-dot"></i> <%= truck.name %> &middot; <%= truck.address %>
+    </div>
+  </header>
+
+  <main class="app-body map-full">
+    <%- include('../partials/flash') %>
+
+    <p class="helper-note">
+      <i class="fa-solid fa-circle-info"></i>
+      Permite el acceso a tu ubicacion para trazar la ruta real hasta el food truck. Si no la permites, usaremos un punto central de la ciudad.
+    </p>
+
+    <div
+      id="routeData"
+      data-name="<%= truck.name %>"
+      data-lat="<%= truck.lat %>"
+      data-lng="<%= truck.lng %>"
+    ></div>
+    <div id="map" role="application" aria-label="Ruta hacia el food truck" style="margin-top:12px;"></div>
+
+    <a href="/truck/<%= truck.id %>" class="btn btn-red" style="margin-top:16px;">
+      <i class="fa-solid fa-utensils"></i> Ver menu de <%= truck.name %>
+    </a>
+  </main>
+
+  <%- include('../partials/buyer-nav') %>
+</div>

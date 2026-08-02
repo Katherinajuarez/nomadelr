@@ -1,0 +1,22 @@
+<nav class="bottom-nav" aria-label="Navegacion principal">
+  <a href="/inicio" class="<%= currentPath === '/inicio' ? 'active' : '' %>">
+    <i class="fa-solid fa-house"></i>
+    <span>Inicio</span>
+  </a>
+  <a href="/mapa" class="<%= currentPath === '/mapa' ? 'active' : '' %>">
+    <i class="fa-solid fa-map-location-dot"></i>
+    <span>Mapa</span>
+  </a>
+  <a href="/antojos" class="<%= currentPath === '/antojos' ? 'active' : '' %>">
+    <i class="fa-solid fa-wand-magic-sparkles"></i>
+    <span>Antojos</span>
+  </a>
+  <a href="/carrito" class="<%= currentPath === '/carrito' ? 'active' : '' %>">
+    <i class="fa-solid fa-bag-shopping"></i>
+    <span>Pedido<% if (cart && cart.length) { %> (<%= cart.length %>)<% } %></span>
+  </a>
+  <a href="/vendedor" class="<%= currentPath.indexOf('/vendedor') === 0 ? 'active' : '' %>">
+    <i class="fa-solid fa-truck"></i>
+    <span>Vendedor</span>
+  </a>
+</nav>
