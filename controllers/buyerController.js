@@ -16,8 +16,8 @@ function distanceKm(lat1, lng1, lat2, lng2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-// Punto de referencia del comprador (centro de Santiago, demo)
-const REF = { lat: -33.4489, lng: -70.6693 };
+// Punto de referencia del comprador (centro de La Rioja, Argentina, demo)
+const REF = { lat: -29.4131, lng: -66.8558 };
 
 function withDistance(trucks) {
   return trucks.map((t) => ({
@@ -133,7 +133,18 @@ module.exports = {
     let truck = null;
     if (cart.length) truck = await repo.getTruckById(cart[0].truck_id);
     const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    res.render("buyer/cart", { title: "Mi Pedido", cart, truck, total });
+
+    // Pedidos ya realizados (guardados en la sesion)
+    const ids = req.session.myOrders || [];
+    const myOrders = [];
+    for (const id of ids) {
+      const order = await repo.getOrderById(id);
+      if (!order) continue;
+      const t = await repo.getTruckById(order.truck_id);
+      myOrders.push({ ...order, truck_name: t ? t.name : "Food truck" });
+    }
+
+    res.render("buyer/cart", { title: "Mi Pedido", cart, truck, total, myOrders });
   },
 
   async updateCart(req, res) {
@@ -167,6 +178,9 @@ module.exports = {
       },
       cart.map((i) => ({ dish_id: i.dish_id, dish_name: i.name, qty: i.qty, price: i.price }))
     );
+    // Guardar el pedido realizado en la sesion (comprador sin login)
+    if (!req.session.myOrders) req.session.myOrders = [];
+    req.session.myOrders.unshift(orderId);
     req.session.cart = [];
     res.redirect("/pedido/" + orderId);
   },

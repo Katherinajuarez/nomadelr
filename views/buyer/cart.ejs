@@ -15,6 +15,30 @@
   <main class="app-body">
     <%- include('../partials/flash') %>
 
+    <% if (myOrders && myOrders.length) { %>
+      <div class="section-head"><h2>Mis pedidos</h2></div>
+      <div class="orders-list">
+        <% myOrders.forEach(function(o){ %>
+          <a href="/pedido/<%= o.id %>" class="order-card">
+            <div class="oc-top">
+              <strong><%= o.truck_name %></strong>
+              <span class="badge badge-pending">Preliminar</span>
+            </div>
+            <div class="oc-meta">
+              <span><i class="fa-solid fa-user"></i> <%= o.customer_name %></span>
+              <% if (o.pickup_time) { %><span><i class="fa-solid fa-clock"></i> <%= o.pickup_time %></span><% } %>
+              <span><i class="fa-solid fa-bag-shopping"></i> <%= o.items.length %> item(s)</span>
+            </div>
+            <div class="oc-foot">
+              <span class="price">$<%= o.total %></span>
+              <span class="oc-view">Ver detalle <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        <% }); %>
+      </div>
+      <div class="section-head" style="margin-top:22px;"><h2>Pedido actual</h2></div>
+    <% } %>
+
     <% if (!cart.length) { %>
       <div class="empty" style="margin-top:30px;">
         <i class="fa-solid fa-bag-shopping"></i>
