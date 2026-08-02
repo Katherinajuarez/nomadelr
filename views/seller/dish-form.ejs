@@ -1,0 +1,42 @@
+<div class="mobile-shell">
+  <header class="app-header eggplant">
+    <div class="row">
+      <a href="/vendedor/panel" class="header-icon-btn" aria-label="Volver"><i class="fa-solid fa-arrow-left"></i></a>
+      <div class="brand"><span><%= title %></span></div>
+      <span style="width:42px"></span>
+    </div>
+  </header>
+
+  <main class="app-body">
+    <%- include('../partials/flash') %>
+
+    <form
+      action="<%= dish ? '/vendedor/platillo/' + dish.id + '?_method=PUT' : '/vendedor/platillo/nuevo' %>"
+      method="POST" class="stack-form">
+
+      <label>Nombre del platillo</label>
+      <input type="text" name="name" required
+        value="<%= dish ? dish.name : (prefill ? prefill.name : '') %>" />
+
+      <label>Precio (CLP)</label>
+      <input type="number" name="price" step="1" min="0" required
+        value="<%= dish ? dish.price : (prefill ? prefill.price : '') %>" />
+
+      <label>Descripcion</label>
+      <textarea name="description" rows="3"><%= dish ? dish.description : (prefill ? prefill.description : '') %></textarea>
+
+      <label>Etiquetas (separadas por coma)</label>
+      <input type="text" name="tags" placeholder="picante, vegano, sin gluten"
+        value="<%= dish ? dish.tags : '' %>" />
+
+      <label class="checkbox-row">
+        <input type="checkbox" name="popular" value="1" <%= dish && dish.popular ? 'checked' : '' %> />
+        <span>Marcar como popular <i class="fa-solid fa-fire" style="color:var(--red)"></i></span>
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        <%= dish ? 'Guardar cambios' : 'Agregar al menu' %>
+      </button>
+    </form>
+  </main>
+</div>

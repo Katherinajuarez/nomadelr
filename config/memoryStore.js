@@ -9,8 +9,10 @@
  * -------------------------------------------------------------
  */
 
-// bcrypt hash de "123456" para todos los usuarios de prueba
-const PW = "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy";
+// Hash bcrypt de "123456" para todos los usuarios de prueba.
+// Se calcula al cargar el modulo para garantizar que siempre coincida.
+const bcrypt = require("bcryptjs");
+const PW = bcrypt.hashSync("123456", 10);
 
 const store = {
   categories: [

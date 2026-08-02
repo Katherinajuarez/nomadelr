@@ -17,7 +17,8 @@ const sellerRoutes = require("./routes/seller");
 const adminRoutes = require("./routes/admin");
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+// En WampServer local usa PORT (o 3000). En el preview de v0 usa DEV_PORT.
+const PORT = process.env.PORT || process.env.DEV_PORT || 3000;
 
 // ---- Vistas ----
 app.set("view engine", "ejs");
@@ -31,11 +32,17 @@ app.use(express.json());
 app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "public")));
 
+app.set("trust proxy", 1);
 app.use(
   session({
     secret: process.env.SESSION_SECRET || "nomade_secret",
     resave: false,
-    saveUninitialized: true,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      maxAge: 1000 * 60 * 60 * 8, // 8 horas
+    },
   })
 );
 app.use(flash());

@@ -127,6 +127,38 @@ function initRouteMap(elId, dest) {
   setTimeout(function () { map.invalidateSize(); }, 200);
 }
 
+/**
+ * Mapa interactivo del vendedor para fijar la ubicacion de su food truck.
+ * Al tocar el mapa, mueve el marcador y actualiza los inputs ocultos.
+ */
+function setupSellerMap() {
+  var el = document.getElementById("seller-map");
+  if (!el || typeof L === "undefined") return;
+
+  var lat = parseFloat(el.getAttribute("data-lat")) || -33.4489;
+  var lng = parseFloat(el.getAttribute("data-lng")) || -70.6693;
+
+  var map = L.map("seller-map", { scrollWheelZoom: false }).setView([lat, lng], 14);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap",
+  }).addTo(map);
+
+  var marker = L.marker([lat, lng], { icon: nomadeIcon(), draggable: true }).addTo(map);
+  var inLat = document.getElementById("loc-lat");
+  var inLng = document.getElementById("loc-lng");
+
+  function set(latlng) {
+    marker.setLatLng(latlng);
+    if (inLat) inLat.value = latlng.lat.toFixed(6);
+    if (inLng) inLng.value = latlng.lng.toFixed(6);
+  }
+  map.on("click", function (e) { set(e.latlng); });
+  marker.on("dragend", function () { set(marker.getLatLng()); });
+
+  setTimeout(function () { map.invalidateSize(); }, 200);
+}
+
 /* ---------- Filtro de categorias en tiempo real (Inicio comprador) ---------- */
 function setupCategoryFilter() {
   var chips = document.querySelectorAll("[data-cat-chip]");
@@ -215,6 +247,7 @@ document.addEventListener("DOMContentLoaded", function () {
   setupTruckSearch();
   setupAdminSidebar();
   setupOcrScan();
+  setupSellerMap();
 
   // Auto-init de mapas segun data embebida
   var mapData = document.getElementById("mapData");

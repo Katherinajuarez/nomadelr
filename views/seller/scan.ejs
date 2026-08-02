@@ -1,0 +1,60 @@
+<div class="mobile-shell">
+  <header class="app-header eggplant">
+    <div class="row">
+      <a href="/vendedor/panel" class="header-icon-btn" aria-label="Volver"><i class="fa-solid fa-arrow-left"></i></a>
+      <div class="brand"><span>Escanear menu</span></div>
+      <span style="width:42px"></span>
+    </div>
+  </header>
+
+  <main class="app-body">
+    <%- include('../partials/flash') %>
+
+    <div class="scan-hero">
+      <div class="scan-icon"><i class="fa-solid fa-camera-retro"></i></div>
+      <h2>Digitaliza tu menu al instante</h2>
+      <p class="muted-text">
+        Sube una foto de tu menu o pega el texto. Nuestro lector (OCR) detecta
+        automaticamente los platillos y precios, y los agrega a tu carta.
+      </p>
+    </div>
+
+    <form action="/vendedor/escanear" method="POST" class="stack-form">
+      <label><i class="fa-solid fa-image"></i> Foto del menu (opcional)</label>
+      <input type="file" name="menu_image" accept="image/*" capture="environment" />
+
+      <label><i class="fa-solid fa-align-left"></i> Texto detectado (editable)</label>
+      <textarea name="menu_text" rows="8" placeholder="Empanada de pino - jugosa carne $2500
+Completo italiano - palta, tomate, mayo $3200
+Bebida lata $1500"></textarea>
+      <p class="hint">Formato: <strong>Nombre - descripcion $precio</strong> (una linea por platillo)</p>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Procesar y agregar al menu
+      </button>
+    </form>
+
+    <div class="demo-note">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>Simulacion de OCR. En produccion se integra Tesseract.js o Google Vision para leer la imagen.</span>
+    </div>
+  </main>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var file = document.querySelector('input[name="menu_image"]');
+    var text = document.querySelector('textarea[name="menu_text"]');
+    if (file && text) {
+      file.addEventListener('change', function () {
+        if (file.files && file.files.length && !text.value.trim()) {
+          text.value =
+            'Empanada de pino - jugosa carne mechada $2500\n' +
+            'Completo italiano - palta, tomate y mayo $3200\n' +
+            'Sopaipillas (4u) - con pebre $2000\n' +
+            'Bebida en lata $1500';
+        }
+      });
+    }
+  });
+</script>

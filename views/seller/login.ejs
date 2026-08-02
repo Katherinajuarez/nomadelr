@@ -1,0 +1,38 @@
+<div class="mobile-shell auth-shell">
+  <main class="app-body auth-body">
+    <a href="/inicio" class="auth-back" aria-label="Volver"><i class="fa-solid fa-arrow-left"></i></a>
+
+    <div class="auth-brand">
+      <img src="/assets/logo.png" alt="Nomade" class="auth-logo" />
+      <h1>Portal Vendedor</h1>
+      <p class="auth-tag">Gestiona tu food truck</p>
+    </div>
+
+    <%- include('../partials/flash') %>
+
+    <form action="/vendedor/login" method="POST" class="stack-form">
+      <label>Correo electronico</label>
+      <div class="input-icon">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" name="email" placeholder="carlos@truck.cl" required />
+      </div>
+
+      <label>Contrasena</label>
+      <div class="input-icon">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" name="password" placeholder="Tu contrasena" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+    </form>
+
+    <p class="auth-alt">
+      No tienes cuenta? <a href="/vendedor/registro">Registra tu food truck</a>
+    </p>
+
+    <div class="demo-note">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>Demo: <strong>carlos@truck.cl</strong> / <strong>123456</strong></span>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,54 @@
+<div class="mobile-shell auth-shell">
+  <main class="app-body auth-body">
+    <a href="/vendedor/login" class="auth-back" aria-label="Volver"><i class="fa-solid fa-arrow-left"></i></a>
+
+    <div class="auth-brand">
+      <img src="/assets/logo.png" alt="Nomade" class="auth-logo" />
+      <h1>Registra tu Food Truck</h1>
+      <p class="auth-tag">Tu cuenta sera validada por un administrador</p>
+    </div>
+
+    <%- include('../partials/flash') %>
+
+    <form action="/vendedor/registro" method="POST" class="stack-form">
+      <label>Nombre del dueno</label>
+      <div class="input-icon">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" name="owner_name" required />
+      </div>
+
+      <label>Correo electronico</label>
+      <div class="input-icon">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" name="email" required />
+      </div>
+
+      <label>Contrasena</label>
+      <div class="input-icon">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" name="password" required />
+      </div>
+
+      <label>Nombre del food truck</label>
+      <div class="input-icon">
+        <i class="fa-solid fa-truck"></i>
+        <input type="text" name="truck_name" required />
+      </div>
+
+      <label>Categoria</label>
+      <div class="input-icon">
+        <i class="fa-solid fa-tag"></i>
+        <select name="category_id" required>
+          <% categories.forEach(function(cat){ %>
+            <option value="<%= cat.id %>"><%= cat.name %></option>
+          <% }); %>
+        </select>
+      </div>
+
+      <label>Descripcion</label>
+      <textarea name="description" rows="3" placeholder="Cuentanos sobre tu cocina..."></textarea>
+
+      <button type="submit" class="btn btn-primary btn-block">Enviar registro</button>
+    </form>
+  </main>
+</div>

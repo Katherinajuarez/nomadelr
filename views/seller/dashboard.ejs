@@ -1,0 +1,98 @@
+<div class="mobile-shell">
+  <header class="app-header eggplant">
+    <div class="row">
+      <div class="brand">
+        <img src="/assets/logo.png" alt="Nomade" />
+        <div class="brand-stack">
+          <span><%= truck.name %></span>
+          <small class="header-sub"><i class="fa-solid fa-tag"></i> <%= truck.category_name %></small>
+        </div>
+      </div>
+      <a href="/vendedor/salir" class="header-icon-btn" aria-label="Cerrar sesion">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </a>
+    </div>
+  </header>
+
+  <main class="app-body">
+    <%- include('../partials/flash') %>
+
+    <!-- Estado abierto/cerrado -->
+    <section class="status-card <%= truck.is_open ? 'is-open' : 'is-closed' %>">
+      <div class="status-text">
+        <span class="status-label">Estado actual</span>
+        <strong class="status-value"><%= truck.is_open ? 'ABIERTO' : 'CERRADO' %></strong>
+        <small><%= truck.is_open ? 'Los clientes te ven en el mapa' : 'Estas oculto del mapa' %></small>
+      </div>
+      <form action="/vendedor/estado" method="POST">
+        <button type="submit" class="switch <%= truck.is_open ? 'on' : 'off' %>" aria-label="Cambiar estado">
+          <span class="switch-knob"></span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Estadisticas -->
+    <section class="stats-grid">
+      <div class="stat-box"><i class="fa-solid fa-utensils"></i><strong><%= stats.dishes %></strong><span>Platillos</span></div>
+      <div class="stat-box"><i class="fa-solid fa-receipt"></i><strong><%= stats.orders %></strong><span>Pedidos</span></div>
+      <div class="stat-box"><i class="fa-solid fa-star"></i><strong><%= stats.rating %></strong><span>Rating</span></div>
+      <div class="stat-box"><i class="fa-solid fa-sack-dollar"></i><strong>$<%= Number(stats.revenue).toLocaleString('es-CL') %></strong><span>Ventas</span></div>
+    </section>
+
+    <!-- Ubicacion -->
+    <div class="section-head">
+      <h2><i class="fa-solid fa-location-dot"></i> Mi ubicacion</h2>
+    </div>
+    <div id="seller-map" class="seller-map" data-lat="<%= truck.lat %>" data-lng="<%= truck.lng %>"></div>
+    <form action="/vendedor/ubicacion" method="POST" class="stack-form">
+      <input type="hidden" name="lat" id="loc-lat" value="<%= truck.lat %>" />
+      <input type="hidden" name="lng" id="loc-lng" value="<%= truck.lng %>" />
+      <label>Direccion / referencia</label>
+      <input type="text" name="address" id="loc-address" value="<%= truck.address %>" placeholder="Ej: Parque Forestal" />
+      <p class="hint"><i class="fa-solid fa-hand-pointer"></i> Toca el mapa o arrastra el marcador</p>
+      <button type="submit" class="btn btn-primary btn-block">Actualizar ubicacion</button>
+    </form>
+
+    <% if (history && history.length) { %>
+      <details class="history">
+        <summary><i class="fa-solid fa-clock-rotate-left"></i> Historial de ubicaciones (<%= history.length %>)</summary>
+        <ul>
+          <% history.forEach(function(h){ %>
+            <li><i class="fa-solid fa-map-pin"></i> <%= h.address %></li>
+          <% }); %>
+        </ul>
+      </details>
+    <% } %>
+
+    <!-- Menu -->
+    <div class="section-head">
+      <h2><i class="fa-solid fa-book-open"></i> Mi menu</h2>
+      <div class="head-actions">
+        <a href="/vendedor/escanear" class="mini-btn"><i class="fa-solid fa-camera"></i> Escanear</a>
+        <a href="/vendedor/platillo/nuevo" class="mini-btn primary"><i class="fa-solid fa-plus"></i> Nuevo</a>
+      </div>
+    </div>
+
+    <% if (!dishes.length) { %>
+      <div class="empty"><i class="fa-solid fa-utensils"></i> Aun no tienes platillos. Agrega uno o escanea tu menu.</div>
+    <% } %>
+
+    <ul class="dish-list">
+      <% dishes.forEach(function(d){ %>
+        <li class="dish-row">
+          <div class="dish-info">
+            <strong><%= d.name %> <% if (d.popular) { %><span class="badge-pop"><i class="fa-solid fa-fire"></i></span><% } %></strong>
+            <span class="muted-text"><%= d.description %></span>
+            <span class="dish-price">$<%= Number(d.price).toLocaleString('es-CL') %></span>
+          </div>
+          <div class="dish-actions">
+            <a href="/vendedor/platillo/<%= d.id %>/editar" class="mini-icon"><i class="fa-solid fa-pen"></i></a>
+            <form action="/vendedor/platillo/<%= d.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Eliminar este platillo?')">
+              <button type="submit" class="mini-icon danger"><i class="fa-solid fa-trash"></i></button>
+            </form>
+          </div>
+        </li>
+      <% }); %>
+    </ul>
+  </main>
+</div>

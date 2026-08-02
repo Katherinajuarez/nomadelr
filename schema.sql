@@ -143,11 +143,11 @@ INSERT INTO categories (id, name, icon) VALUES
 -- Password de todos los usuarios de prueba: "123456"
 -- Hash bcrypt de "123456"
 INSERT INTO users (id, name, email, password, role) VALUES
-  (1, 'Admin Nomade', 'admin@nomade.cl', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'admin'),
-  (2, 'Carlos Perez', 'carlos@truck.cl', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'seller'),
-  (3, 'Fatima Haddad','fatima@truck.cl', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'seller'),
-  (4, 'Luigi Rossi',  'luigi@truck.cl',  '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'seller'),
-  (5, 'Ana Torres',   'ana@truck.cl',    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'seller');
+  (1, 'Admin Nomade', 'admin@nomade.cl', '$2a$10$p71T96rMA137a7Zdek/7aOxq0g9v3VE/O1FfSkbkrDRF6KM1LCGTq', 'admin'),
+  (2, 'Carlos Perez', 'carlos@truck.cl', '$2a$10$p71T96rMA137a7Zdek/7aOxq0g9v3VE/O1FfSkbkrDRF6KM1LCGTq', 'seller'),
+  (3, 'Fatima Haddad','fatima@truck.cl', '$2a$10$p71T96rMA137a7Zdek/7aOxq0g9v3VE/O1FfSkbkrDRF6KM1LCGTq', 'seller'),
+  (4, 'Luigi Rossi',  'luigi@truck.cl',  '$2a$10$p71T96rMA137a7Zdek/7aOxq0g9v3VE/O1FfSkbkrDRF6KM1LCGTq', 'seller'),
+  (5, 'Ana Torres',   'ana@truck.cl',    '$2a$10$p71T96rMA137a7Zdek/7aOxq0g9v3VE/O1FfSkbkrDRF6KM1LCGTq', 'seller');
 
 INSERT INTO trucks (id, user_id, name, category_id, description, image, lat, lng, address, is_open, status, subscription, rating) VALUES
   (1, 2, 'El Dulce Nomade',   1, 'Postres artesanales y helados de autor.',        '/assets/logo.png', -33.4372000, -70.6506000, 'Parque Forestal, Santiago', 1, 'approved', 'active',   4.8),
