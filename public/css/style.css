@@ -1488,3 +1488,71 @@ table.data tr:last-child td {
 .admin-access:active {
   background: var(--cream-soft);
 }
+
+/* =========================================================
+   MARCO DE SMARTPHONE (solo escritorio)
+   Aplica a las vistas mobile-shell (comprador, vendedor y logins).
+   El dashboard admin usa .admin-body y queda excluido.
+   ========================================================= */
+@media (min-width: 768px) {
+  /* Escritorio: fondo tipo "mesa" y telefono centrado.
+     :has() evita afectar al dashboard admin (.admin-body). */
+  body:has(.mobile-shell) {
+    background: var(--eggplant);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .mobile-shell {
+    width: 390px;
+    max-width: 390px;
+    height: min(90vh, 840px);
+    min-height: 0;
+    border-radius: 52px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* El transform convierte al shell en bloque contenedor de los
+       elementos position:fixed, para que queden anclados al telefono. */
+    transform: translateZ(0);
+    box-shadow:
+      0 0 0 12px #0d0b10,
+      0 0 0 14px #2c2731,
+      0 30px 70px rgba(0, 0, 0, 0.55);
+    scrollbar-width: none;
+  }
+  .mobile-shell::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Notch / isla dinamica */
+  .mobile-shell::before {
+    content: "";
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 128px;
+    height: 26px;
+    background: #0d0b10;
+    border-radius: 999px;
+    z-index: 1000;
+    pointer-events: none;
+  }
+
+  /* Espacio superior para no tapar el notch */
+  .mobile-shell .app-header {
+    padding-top: 46px;
+  }
+  .mobile-shell .auth-body {
+    padding-top: 52px;
+  }
+
+  /* Reforzar que los elementos fijos no excedan el ancho del telefono */
+  .bottom-nav,
+  .cart-fab {
+    max-width: 390px;
+  }
+}
