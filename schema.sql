@@ -157,16 +157,16 @@ INSERT INTO trucks (id, user_id, name, category_id, description, image, lat, lng
 
 INSERT INTO dishes (truck_id, name, description, price, image, category_id, tags, popular) VALUES
   (1, 'Helado de Pistacho',   'Cremoso helado artesanal de pistacho siciliano.',       3500, '/assets/helado-pistacho.png', 1, 'dulce,frio,sin gluten',        1),
-  (1, 'Brownie con Nutella',  'Brownie tibio de chocolate con salsa de avellanas.',    4200, '/assets/logo.png', 1, 'dulce,caliente',               1),
-  (1, 'Cheesecake Frutilla',  'Cheesecake horneado con coulis de frutillas.',          4000, '/assets/logo.png', 1, 'dulce,sin gluten',             0),
-  (2, 'Shawarma de Pollo',    'Pollo marinado, salsa de ajo y vegetales frescos.',     5500, '/assets/logo.png', 2, 'picante,economico',            1),
-  (2, 'Falafel Bowl',         'Bolitas de garbanzo, hummus y tabule.',                 5000, '/assets/logo.png', 2, 'vegano,sin gluten,economico',  1),
-  (2, 'Kebab Mixto',          'Cordero y pollo con especias arabes.',                  6500, '/assets/logo.png', 2, 'picante',                      0),
-  (3, 'Pizza Margarita',      'Tomate San Marzano, mozzarella y albahaca.',            7900, '/assets/logo.png', 3, 'clasica',                      1),
-  (3, 'Pizza Pepperoni',      'Doble pepperoni y queso fundido.',                      8900, '/assets/logo.png', 3, 'picante',                      1),
-  (3, 'Pizza Vegetariana',    'Pimenton, champinon, cebolla y aceitunas.',             8500, '/assets/logo.png', 3, 'vegetariano',                  0),
-  (4, 'Buddha Bowl',          'Quinoa, palta, garbanzos y vegetales asados.',          6900, '/assets/logo.png', 7, 'vegano,sin gluten,saludable',  1),
-  (4, 'Burger Vegana',        'Hamburguesa de lentejas con mayo vegana.',              6500, '/assets/logo.png', 7, 'vegano,economico',             0);
+  (1, 'Brownie con Nutella',  'Brownie tibio de chocolate con salsa de avellanas.',    4200, '/assets/brownie-nutella.png', 1, 'dulce,caliente',               1),
+  (1, 'Cheesecake Frutilla',  'Cheesecake horneado con coulis de frutillas.',          4000, '/assets/cheesecake-frutilla.jpg', 1, 'dulce,sin gluten',             0),
+  (2, 'Shawarma de Pollo',    'Pollo marinado, salsa de ajo y vegetales frescos.',     5500, '/assets/shawarma-pollo.jpg', 2, 'picante,economico',            1),
+  (2, 'Falafel Bowl',         'Bolitas de garbanzo, hummus y tabule.',                 5000, '/assets/falafel-bowl.jpg', 2, 'vegano,sin gluten,economico', 1),
+  (2, 'Kebab Mixto',          'Cordero y pollo con especias arabes.',                  6500, '/assets/kebab-mixto.jpg', 2, 'picante',                      0),
+  (3, 'Pizza Margarita',      'Tomate San Marzano, mozzarella y albahaca.',            7900, '/assets/pizza-margarita.jpg', 3, 'clasica',                      1),
+  (3, 'Pizza Pepperoni',      'Doble pepperoni y queso fundido.',                      8900, '/assets/pizza-pepperoni.jpg', 3, 'picante',                      1),
+  (3, 'Pizza Vegetariana',    'Pimenton, champinon, cebolla y aceitunas.',             8500, '/assets/pizza-vegetariana.jpg', 3, 'vegetariano',                  0),
+  (4, 'Buddha Bowl',          'Quinoa, palta, garbanzos y vegetales asados.',          6900, '/assets/buddha-bowl.jpg', 7, 'vegano,sin gluten,saludable',  1),
+  (4, 'Burger Vegana',        'Hamburguesa de lentejas con mayo vegana.',              6500, '/assets/burger-vegana.jpg', 7, 'vegano,economico',             0);
 
 INSERT INTO location_history (truck_id, address, lat, lng) VALUES
   (1, 'Barrio Vargas, La Rioja',     -29.4180000, -66.8620000),
