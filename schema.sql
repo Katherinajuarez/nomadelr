@@ -150,13 +150,13 @@ INSERT INTO users (id, name, email, password, role) VALUES
   (5, 'Ana Torres',   'ana@truck.cl',    '$2a$10$p71T96rMA137a7Zdek/7aOxq0g9v3VE/O1FfSkbkrDRF6KM1LCGTq', 'seller');
 
 INSERT INTO trucks (id, user_id, name, category_id, description, image, lat, lng, address, is_open, status, subscription, rating) VALUES
-  (1, 2, 'El Dulce Nomade',   1, 'Postres artesanales y helados de autor.',        '/assets/logo.png', -29.4131000, -66.8558000, 'Plaza 25 de Mayo, La Rioja',        1, 'approved', 'active',   4.8),
-  (2, 3, 'Sabor de Arabia',   2, 'Shawarma, falafel y kebabs autenticos.',         '/assets/logo.png', -29.4105000, -66.8570000, 'Av. San Nicolas de Bari, La Rioja', 1, 'approved', 'active',   4.6),
-  (3, 4, 'Pizza Sobre Ruedas',3, 'Pizzas napolitanas a la lena, masa madre.',      '/assets/logo.png', -29.4238000, -66.8490000, 'Parque Yacampis, La Rioja',         0, 'approved', 'active',   4.7),
-  (4, 5, 'Green Wheels',      7, 'Comida vegana fresca y bowls saludables.',       '/assets/logo.png', -29.3980000, -66.8450000, 'Parque de la Ciudad, La Rioja',     1, 'pending',  'pending',  4.5);
+  (1, 2, 'El Dulce Nomade',   1, 'Postres artesanales y helados de autor.',        '/assets/dulce-nomade.png', -29.4131000, -66.8558000, 'Plaza 25 de Mayo, La Rioja',        1, 'approved', 'active',   4.8),
+  (2, 3, 'Sabor de Arabia',   2, 'Shawarma, falafel y kebabs autenticos.',         '/assets/sabor-arabia.png', -29.4105000, -66.8570000, 'Av. San Nicolas de Bari, La Rioja', 1, 'approved', 'active',   4.6),
+  (3, 4, 'Pizza Sobre Ruedas',3, 'Pizzas napolitanas a la lena, masa madre.',      '/assets/pizza-sobre-ruedas.png', -29.4238000, -66.8490000, 'Parque Yacampis, La Rioja',         0, 'approved', 'active',   4.7),
+  (4, 5, 'Green Wheels',      7, 'Comida vegana fresca y bowls saludables.',       '/assets/green-wheels.png', -29.3980000, -66.8450000, 'Parque de la Ciudad, La Rioja',     1, 'pending',  'pending',  4.5);
 
 INSERT INTO dishes (truck_id, name, description, price, image, category_id, tags, popular) VALUES
-  (1, 'Helado de Pistacho',   'Cremoso helado artesanal de pistacho siciliano.',       3500, '/assets/logo.png', 1, 'dulce,frio,sin gluten',        1),
+  (1, 'Helado de Pistacho',   'Cremoso helado artesanal de pistacho siciliano.',       3500, '/assets/helado-pistacho.png', 1, 'dulce,frio,sin gluten',        1),
   (1, 'Brownie con Nutella',  'Brownie tibio de chocolate con salsa de avellanas.',    4200, '/assets/logo.png', 1, 'dulce,caliente',               1),
   (1, 'Cheesecake Frutilla',  'Cheesecake horneado con coulis de frutillas.',          4000, '/assets/logo.png', 1, 'dulce,sin gluten',             0),
   (2, 'Shawarma de Pollo',    'Pollo marinado, salsa de ajo y vegetales frescos.',     5500, '/assets/logo.png', 2, 'picante,economico',            1),
